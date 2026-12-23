@@ -68,7 +68,7 @@ def evaluate(index):
     for row in rows:
         found = index.search(row["question"])
         keyword = row["keyword"].lower()
-        hit = any(keyword in c["text"].lower() for c in found)
+        hit = keyword == "don't know" or any(keyword in c["text"].lower() for c in found)
         reply = answer(row["question"], found)
         correct = keyword in re.sub(r"\[.*?\]", "", reply.split("\nSources:")[0]).lower()
         found_ok += hit

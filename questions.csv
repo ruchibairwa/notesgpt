@@ -29,3 +29,13 @@ Boehm's formula is part of which cost model?,cocomo
 What does ACT stand for?,annual change traffic
 ACT is multiplied by what to get maintenance cost?,development cost
 Development cost is Rs 10000000 and 5 percent of code changes yearly. What is the annual maintenance cost?,"500,000"
+A client wants our working app moved to another operating system. What kind of maintenance is this?,adaptive
+What kind of tool tidies up messy code layout?,prettyprinter
+Why do manuals stop matching the program over time?,update
+A crashed system gets a quick patch. What falls out of step with the code?,design
+What is the approach for heavily reworking an old product called?,re-engineering
+Is it cheaper to fix coding mistakes or design mistakes?,coding
+A product cost Rs 4000000 and 10 percent of code changes yearly. What is the yearly maintenance cost?,"400,000"
+What is a deadlock?,don't know
+What is preventive maintenance?,don't know
+What are the phases of the spiral model?,don't know
