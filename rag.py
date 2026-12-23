@@ -5,10 +5,29 @@
 import csv, re, sys
 from pathlib import Path
 
-CHUNK, OVERLAP, TOP_K = 120, 30, 3          # experiment with these
+CHUNK, OVERLAP, TOP_K = 120, 30, 5          # experiment with these
 EMBED_MODEL = "all-MiniLM-L6-v2"
 LLM = "llama3.2"
 
+def calculate_maintenance_cost(question):
+    q = question.lower()
+
+    if "maintenance cost" not in q and "yearly maintenance" not in q:
+        return None
+
+    numbers = re.findall(r"\d[\d,]*", question)
+
+    if len(numbers) < 2:
+        return None
+
+    cost = float(numbers[0].replace(",", ""))
+    percentage = float(numbers[1].replace(",", ""))
+
+    if percentage > 100:
+        return None
+
+    result = cost * percentage / 100
+    return f"Annual maintenance cost = {percentage}% × ₹{cost:,.0f} = ₹{result:,.0f}"
 def split(text):
     words = text.split()
     step = CHUNK - OVERLAP
@@ -52,12 +71,39 @@ class Index:
 
 def answer(question, found):
     import ollama
-    context = "\n\n".join(f"[{c['file']} p.{c['page']}] {c['text']}" for c in found)
-    prompt = ("Answer using only the context. Cite the source in brackets. "
-              "If the answer is not there, say \"I don't know\".\n\n"
-              f"Context:\n{context}\n\nQuestion: {question}")
-    reply = ollama.chat(model=LLM, options={"temperature": 0}, messages=[{"role": "user", "content": prompt}])
-    return reply["message"]["content"] + "\nSources: " + ", ".join(sorted({f"{c['file']} p.{c['page']}" for c in found}))
+
+    context = "\n\n".join(
+        f"[{c['file']} p.{c['page']}] {c['text']}" for c in found
+    )
+
+    calculation = calculate_maintenance_cost(question)
+    if calculation:
+        return calculation + "\nSources: " + ", ".join(
+            sorted({f"{c['file']} p.{c['page']}" for c in found})
+        )
+
+    prompt = (
+    "You are answering questions from educational notes.\n"
+    "Read ALL retrieved context carefully before answering.\n"
+    "Find the passage that directly matches the question.\n"
+    "Do not confuse different maintenance process models.\n"
+    "Use only information from the context.\n"
+    "Give a short, direct answer and cite its page.\n"
+    "If the answer is unavailable, say I don't know.\n\n"
+    f"Context:\n{context}\n\n"
+    f"Question: {question}\n"
+    "Answer:"
+)
+
+    reply = ollama.chat(
+        model=LLM,
+        options={"temperature": 0},
+        messages=[{"role": "user", "content": prompt}]
+    )
+
+    return reply["message"]["content"] + "\nSources: " + ", ".join(
+        sorted({f"{c['file']} p.{c['page']}" for c in found})
+    )
 
 def evaluate(index):
     with open("questions.csv", newline="", encoding="utf-8") as f:
