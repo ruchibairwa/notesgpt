@@ -1,0 +1,31 @@
+question,keyword
+What is changing a system after delivery called?,software maintenance
+Why do hardware products need maintenance?,wear and tear
+Which maintenance type rectifies bugs seen while the system is in use?,corrective
+Which maintenance type is needed to run on a new operating system?,adaptive
+Which maintenance type implements new functional requirements?,perfective
+What percentage of maintenance is perfective?,65
+What percentage of maintenance is adaptive?,18
+Which errors are the most expensive to repair?,requirements
+Which errors are usually cheap to correct?,coding
+Who studied the effort spent on each maintenance type?,swanson
+Which law says software must change or become less useful?,continuing change
+What happens to program structure during maintenance?,degrad
+Which law says the rate of development stays about constant?,organizational stability
+What do developers often forget to update after changing code?,document
+What is recovering design and requirements from code called?,reverse engineering
+Which programs lay out code neatly?,prettyprinter
+What can complex nested conditionals be replaced with?,case statement
+Besides data flow which diagram can tools derive from code?,control flow
+Which document is written after the design is extracted?,srs
+What is reverse engineering followed by forward engineering called?,re-engineering
+Process 1 is preferable when rework is no more than what percentage?,15
+Re-engineering suits products with what kind of failure rate?,high
+In the release model what is analysed after change requests?,impact
+What is the danger of emergency fault repair?,document
+Maintenance should be considered an iteration of which process?,development
+Who proposed the maintenance cost formula?,boehm
+Boehm's formula is part of which cost model?,cocomo
+What does ACT stand for?,annual change traffic
+ACT is multiplied by what to get maintenance cost?,development cost
+Development cost is Rs 10000000 and 5 percent of code changes yearly. What is the annual maintenance cost?,"500,000"

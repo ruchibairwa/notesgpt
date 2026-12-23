@@ -1,0 +1,32 @@
+search=BAD answer=BAD What is changing a system after delivery called?
+search=OK  answer=OK  Why do hardware products need maintenance?
+search=OK  answer=OK  Which maintenance type rectifies bugs seen while the system is in use?
+search=OK  answer=OK  Which maintenance type is needed to run on a new operating system?
+search=OK  answer=OK  Which maintenance type implements new functional requirements?
+search=OK  answer=OK  What percentage of maintenance is perfective?
+search=OK  answer=OK  What percentage of maintenance is adaptive?
+search=OK  answer=OK  Which errors are the most expensive to repair?
+search=OK  answer=OK  Which errors are usually cheap to correct?
+search=OK  answer=OK  Who studied the effort spent on each maintenance type?
+search=OK  answer=OK  Which law says software must change or become less useful?
+search=OK  answer=OK  What happens to program structure during maintenance?
+search=OK  answer=OK  Which law says the rate of development stays about constant?
+search=OK  answer=BAD What do developers often forget to update after changing code?
+search=OK  answer=OK  What is recovering design and requirements from code called?
+search=OK  answer=OK  Which programs lay out code neatly?
+search=OK  answer=OK  What can complex nested conditionals be replaced with?
+search=OK  answer=OK  Besides data flow which diagram can tools derive from code?
+search=OK  answer=OK  Which document is written after the design is extracted?
+search=OK  answer=OK  What is reverse engineering followed by forward engineering called?
+search=OK  answer=OK  Process 1 is preferable when rework is no more than what percentage?
+search=OK  answer=OK  Re-engineering suits products with what kind of failure rate?
+search=OK  answer=OK  In the release model what is analysed after change requests?
+search=OK  answer=OK  What is the danger of emergency fault repair?
+search=OK  answer=OK  Maintenance should be considered an iteration of which process?
+search=OK  answer=OK  Who proposed the maintenance cost formula?
+search=OK  answer=OK  Boehm's formula is part of which cost model?
+search=OK  answer=BAD What does ACT stand for?
+search=OK  answer=OK  ACT is multiplied by what to get maintenance cost?
+search=OK  answer=OK  Development cost is Rs 10000000 and 5 percent of code changes yearly. What is the annual maintenance cost?
+
+Search score: 29/30   Answer score: 27/30
