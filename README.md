@@ -97,3 +97,32 @@ python -m pytest -v
 - Improve retrieval through reranking.
 - Expand automated test coverage.
 - Support more document formats.
+## Testing and Performance
+
+### Automated Testing
+- 10 automated tests using Pytest.
+- Tests cover text chunking, overlap, document loading, hybrid search, numerical calculations, empty-folder handling, and citation generation.
+
+Run tests:
+```bash
+python -m pytest -v
+```
+
+### Evaluation Results
+
+| Metric | Result |
+|---|---:|
+| Keyword-based search evaluation | 39/40 |
+| Keyword-based answer evaluation | 39/40 |
+| Automated tests | 10/10 passed |
+| Average retrieval time | 0.0105 seconds |
+
+### Performance Benchmark
+- Average retrieval time measured across five queries: approximately 10.5 ms.
+- Initial full response time: 40.81 seconds for one query.
+- Full response time includes retrieval and LLM generation.
+
+### Evaluation Limitations
+- Search and answer scores use keyword-based checks, not semantic evaluation.
+- Response-time measurements are preliminary.
+- Citation testing verifies citation generation, not whether every cited page is factually correct.
