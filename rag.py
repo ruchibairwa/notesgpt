@@ -39,7 +39,15 @@ class Index:
 
     def search(self, question):
         query = self.model.encode([question], normalize_embeddings=True)[0]
-        best = (self.vectors @ query).argsort()[::-1][:TOP_K]
+        from rank_bm25 import BM25Okapi
+        words = lambda t: re.findall(r"\w+", t.lower())
+        bm25 = BM25Okapi([words(c["text"]) for c in self.chunks])
+        scores = [0.0] * len(self.chunks)
+        for ranking in ((self.vectors @ query).argsort()[::-1],
+                        bm25.get_scores(words(question)).argsort()[::-1]):
+            for rank, i in enumerate(ranking):
+                scores[i] += 1 / (60 + rank)
+        best = sorted(range(len(scores)), key=lambda i: -scores[i])[:TOP_K]
         return [self.chunks[i] for i in best]
 
 def answer(question, found):
