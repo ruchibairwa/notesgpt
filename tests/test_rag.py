@@ -92,3 +92,31 @@ def test_search_returns_relevant_chunk():
     assert len(results) == 2
     assert results[0]["page"] == 1
     assert "software maintenance" in results[0]["text"].lower()
+def test_load_chunks_empty_folder(tmp_path):
+    import pytest
+
+    with pytest.raises(SystemExit, match="No text found"):
+        load_chunks(tmp_path)
+def test_answer_includes_source_citation(monkeypatch):
+    import sys
+    from types import SimpleNamespace
+    from rag import answer
+
+    fake_ollama = SimpleNamespace(
+        chat=lambda **kwargs: {
+            "message": {"content": "Software maintenance modifies software after delivery."}
+        }
+    )
+
+    monkeypatch.setitem(sys.modules, "ollama", fake_ollama)
+
+    found = [{
+        "file": "notes.txt",
+        "page": 1,
+        "text": "Software maintenance modifies software after delivery."
+    }]
+
+    result = answer("What is software maintenance?", found)
+
+    assert "Sources:" in result
+    assert "notes.txt p.1" in result
