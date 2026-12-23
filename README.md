@@ -1,5 +1,6 @@
 # NotesGPT
 Ask questions about course notes and get answers with page sources.
+![NotesGPT demo](demo.png)
 
 Built with sentence-transformers, Ollama (llama3.2) and Streamlit.
 
