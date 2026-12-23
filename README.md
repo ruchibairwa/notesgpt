@@ -16,5 +16,6 @@ Install Ollama, run `ollama pull llama3.2`, add PDFs to `notes/`, then:
 | Baseline, 3 chunks | 29/30 | 27/30 |
 | Temperature 0, one test keyword corrected | 29/30 | 28/30 |
 | 5 chunks | 29/30 | 27/30 |
+| Hybrid search (BM25 + embeddings), 3 chunks | 30/30 | 29/30 |
 
 Limits: questions are close to the notes' wording, and keyword matching is a rough check.
